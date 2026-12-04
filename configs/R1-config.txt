@@ -1,19 +1,44 @@
+! Enter Privileged EXEC mode
 enable
+! Enter Global Configuration mode
 configure terminal
+
+! Set the router hostname to R1
 hostname R1
+
+! Configure an encrypted (MD5/Type 5) password for Privileged EXEC mode
 enable secret cisco
+! Encrypt all plain-text passwords (such as console and VTY passwords) in the running-config
 service password-encryption
+
+! Configure local physical console port access
 line console 0
+ ! Set the console login password to 'ccna'
  password ccna
+ ! Require password authentication upon console connection
  login
+ ! Return to Global Configuration mode
  exit
+
+! Configure remote Telnet/SSH virtual terminal lines (5 simultaneous sessions: 0 through 4)
 line vty 0 4
+ ! Set the VTY login password to 'cisco'
  password cisco
+ ! Require password authentication for remote VTY connections
  login
+ ! Return to Global Configuration mode
  exit
+
+! Configure the LAN gateway interface
 interface GigabitEthernet0/0
+ ! Assign IPv4 address 192.168.1.1 with a /24 (255.255.255.0) subnet mask
  ip address 192.168.1.1 255.255.255.0
+ ! Administratively enable (bring up) the interface
  no shutdown
+ ! Return to Global Configuration mode
  exit
+
+! Exit Global Configuration mode back to Privileged EXEC mode
 end
+! Save the running configuration to NVRAM (startup-config) so it persists after reboot
 write memory
