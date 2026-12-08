@@ -1,0 +1,24 @@
+enable
+configure terminal
+hostname ASW-01
+enable secret cisco
+service password-encryption
+!
+line console 0
+ password class
+ login
+ exit
+!
+line vty 0 15
+ password class
+ login
+ exit
+!
+interface vlan 1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ exit
+!
+ip default-gateway 192.168.1.1
+end
+write memory
